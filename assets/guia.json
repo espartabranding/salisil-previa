@@ -4,7 +4,7 @@
   "raiz": "inicio",
   "nos": {
     "inicio": {
-      "pergunta": "O que tu precisa resolver?",
+      "pergunta": "O que você precisa resolver?",
       "opcoes": [
         {
           "rot": "Dar cor à madeira, vime ou artesanato",
@@ -42,7 +42,7 @@
       ]
     },
     "madeira-veiculo": {
-      "pergunta": "Em que tu vai diluir o corante?",
+      "pergunta": "Em que você vai diluir o corante?",
       "opcoes": [
         {
           "rot": "Álcool",
@@ -59,7 +59,7 @@
       ]
     },
     "metal": {
-      "pergunta": "Como tu quer atacar a ferrugem?",
+      "pergunta": "Como você quer tratar a ferrugem?",
       "opcoes": [
         {
           "rot": "Converter a ferrugem e já deixar o fundo pronto",

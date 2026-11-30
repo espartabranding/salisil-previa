@@ -281,7 +281,7 @@
     if (r && r.no && G.nos[r.no]) return perguntar(r.no);
     if (API || DIRETO) return perguntarIA(texto);
     registrarNaoEntendido(texto);
-    bolha("bot", "<p>Não reconheci. Tenta dizer o material e o que quer fazer, como “escurecer porta de pinus” ou “portão enferrujado”. Ou escolhe por aqui:</p>");
+    bolha("bot", "<p>Não reconheci. Tente dizer o material e o que quer fazer, como “escurecer porta de pinus” ou “portão enferrujado”. Ou escolha por aqui:</p>");
     perguntar(G.raiz);
   }
 
@@ -385,7 +385,7 @@
 
   /* ---------------------------------------------------------------- abrir */
   function abrirFluxo() {
-    bolha("bot", "<p>Escreve aqui embaixo o que tu vai fazer, ou escolhe uma opção, que eu aponto o produto, a dosagem e a cartela.</p>");
+    bolha("bot", "<p>Escreva aqui embaixo o que você vai fazer, ou escolha uma opção, que eu indico o produto, a dosagem e a cartela.</p>");
     perguntar(G.raiz);
   }
 
