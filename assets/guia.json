@@ -1,0 +1,230 @@
+{
+  "versao": "1.0",
+  "nota": "Fonte da verdade do Guia Salisil. Todo texto exibido ao visitante sai daqui, extraido do catalogo oficial. O classificador de IA escolhe um id — nunca escreve dosagem.",
+  "raiz": "inicio",
+  "nos": {
+    "inicio": {
+      "pergunta": "O que tu precisa resolver?",
+      "opcoes": [
+        {
+          "rot": "Dar cor ou proteger madeira e fibras",
+          "vai": "madeira"
+        },
+        {
+          "rot": "Tratar metal com ferrugem",
+          "vai": "metal"
+        },
+        {
+          "rot": "Colorir uma tinta",
+          "vai": "tinta"
+        },
+        {
+          "rot": "Tirar mancha de ferrugem",
+          "vai": "mancha"
+        }
+      ]
+    },
+    "madeira": {
+      "pergunta": "E o que a peça precisa?",
+      "opcoes": [
+        {
+          "rot": "Tingir dentro do próprio verniz ou selador",
+          "vai": "r-madesil"
+        },
+        {
+          "rot": "Tingir a peça antes do acabamento",
+          "vai": "madeira-veiculo"
+        },
+        {
+          "rot": "Cor vibrante para artesanato",
+          "vai": "r-anilina"
+        },
+        {
+          "rot": "Só proteger, sem mudar a cor",
+          "vai": "r-ecolac"
+        }
+      ]
+    },
+    "madeira-veiculo": {
+      "pergunta": "Em que tu vai diluir o corante?",
+      "opcoes": [
+        {
+          "rot": "Álcool",
+          "vai": "r-anilina"
+        },
+        {
+          "rot": "Thinner, água, verniz ou selador",
+          "vai": "r-tingidor"
+        },
+        {
+          "rot": "Ainda não sei",
+          "vai": "r-tingidor"
+        }
+      ]
+    },
+    "metal": {
+      "pergunta": "Como tu quer atacar a ferrugem?",
+      "opcoes": [
+        {
+          "rot": "Converter a ferrugem e já deixar o fundo pronto",
+          "vai": "r-confer"
+        },
+        {
+          "rot": "Remover a ferrugem e fosfatizar antes de pintar",
+          "vai": "r-fosfer"
+        }
+      ]
+    },
+    "tinta": {
+      "pergunta": "Qual a base da tinta?",
+      "opcoes": [
+        {
+          "rot": "Esmalte sintético ou óleo (base solvente)",
+          "vai": "r-colorsil"
+        },
+        {
+          "rot": "Acrílica, látex ou PVA (base d'água)",
+          "vai": "tinta-agua"
+        }
+      ]
+    },
+    "tinta-agua": {
+      "pergunta": "Preferência de corante?",
+      "opcoes": [
+        {
+          "rot": "Um só que sirva para tudo",
+          "vai": "r-colorsil"
+        },
+        {
+          "rot": "Ecológico, dedicado a base d'água",
+          "vai": "r-corestons"
+        }
+      ]
+    },
+    "mancha": {
+      "pergunta": "Onde está a mancha?",
+      "opcoes": [
+        {
+          "rot": "Piso ou louça sanitária",
+          "vai": "r-tirafer-piso"
+        },
+        {
+          "rot": "Tecido",
+          "vai": "r-tirafer-tecido"
+        }
+      ]
+    }
+  },
+  "respostas": {
+    "r-madesil": {
+      "produto": "Madesil Especial Líquido",
+      "quando": "Tingir madeira dentro do próprio verniz ou selador NITRO, realçando o veio, em um passo só. 17 tons.",
+      "dosagem": "100 ml de Madesil (1 frasco) por litro de verniz ou selador NITRO — proporção 1/10.",
+      "aplicacao": "Pistola ou pincel.",
+      "atencao": "Se o acabamento for em verniz PU, faça primeiro o tingimento com selador NITRO e só depois aplique o verniz PU incolor.",
+      "link": "produtos/madesil.html",
+      "cartela": "cartelas.html",
+      "cor": "#B4762A",
+      "pistas": "verniz tingido, selador nitro, realçar veio, tom de madeira, porta, móvel, um passo só, 17 tons"
+    },
+    "r-anilina": {
+      "produto": "Anilina em pó",
+      "quando": "Tingir madeira e fibras naturais ou artesanato com cor vibrante, usando álcool como veículo. 26 cores numeradas.",
+      "dosagem": "Dilua no álcool 96º a gramagem indicada na cartela para cada cor — varia de 1 g/l no Am. politura nº31 a 30 g/l no Preto nº11. Ajuste até o tom desejado.",
+      "aplicacao": "Pincel, pistola, boneca ou imersão. Secagem rápida por ser à base de álcool. Acabamento com selador, cera ou verniz.",
+      "atencao": "",
+      "link": "produtos/anilina.html",
+      "cartela": "cartelas.html",
+      "cor": "#C62828",
+      "pistas": "anilina, pó, álcool, artesanato, cor forte, vibrante, secagem rápida, imersão, fibra natural, gramagem"
+    },
+    "r-tingidor": {
+      "produto": "Tingidor",
+      "quando": "Tingir madeira, juta, vime ou papel escolhendo o veículo — o mais versátil da linha. 18 referências.",
+      "dosagem": "1 parte de Tingidor para 10 a 15 partes de diluente. Aumente ou diminua até encontrar a tonalidade.",
+      "aplicacao": "Solúvel em thinner, álcool, água, verniz ou selador. Pincel, rolo, pistola, trincha ou imersão.",
+      "atencao": "Se o acabamento for em verniz PU, faça primeiro o tingimento com selador NITRO e só depois aplique o verniz PU incolor.",
+      "link": "produtos/tingidor.html",
+      "cartela": "cartelas.html",
+      "cor": "#1D5AA0",
+      "pistas": "tingidor, juta, vime, papel, thinner, versátil, escolher diluente, industrial, artesanal"
+    },
+    "r-ecolac": {
+      "produto": "Ecolac",
+      "quando": "Proteger madeira, MDF, cerâmica, vime, gesso ou couro com verniz base d'água, sem solvente e com baixo odor.",
+      "dosagem": "Pronto para uso. Aplique de 2 a 3 demãos, com 1 hora de intervalo entre elas.",
+      "aplicacao": "Pincel, rolo ou pistola. Agite bem antes de usar. A superfície precisa estar limpa, seca e sem oleosidade.",
+      "atencao": "No frasco o produto tem aspecto leitoso, mas seca transparente.",
+      "link": "produtos/ecolac.html",
+      "cartela": "",
+      "cor": "#2E7D32",
+      "pistas": "verniz, proteger, base d'água, ecológico, sem cheiro, baixo odor, MDF, decoupage, craquelê, incolor"
+    },
+    "r-confer": {
+      "produto": "Confer 2 em 1",
+      "quando": "Grade, portão, janela de ferro ou máquina com ferrugem, quando se quer converter e já deixar o fundo pronto para o esmalte.",
+      "dosagem": "Pronto para uso. Duas demãos, com 2 horas de intervalo. Espere 24 horas após a segunda demão para aplicar a tinta.",
+      "aplicacao": "Pincel, rolo ou pistola, em recipiente não-metálico. Agite bem a embalagem original antes.",
+      "atencao": "Não adere sobre graxa, óleo, gordura ou cera. Use tinta à base de solvente — não é compatível com todo tipo de tinta base d'água, nem com lacas e metalizadas. Entre a secagem e a pintura final a superfície não pode ser lavada nem exposta a umidade.",
+      "link": "produtos/confer.html",
+      "cartela": "",
+      "cor": "#7A3B1E",
+      "pistas": "ferrugem, converter, fundo, grade, portão, janela de ferro, primer, esmalte por cima, 2 em 1"
+    },
+    "r-fosfer": {
+      "produto": "Removedor de Ferrugem e Fosfatizante",
+      "quando": "Estrutura metálica que precisa ter a ferrugem removida e a superfície fosfatizada antes da pintura.",
+      "dosagem": "Diluição de 1/3 de água somente no uso por imersão. Deixe repousar de 12 a 24 horas após a aplicação.",
+      "aplicacao": "Pincel, pistola ou imersão. Remova crostas soltas com escova de aço e elimine sujeira e oleosidade antes.",
+      "atencao": "Para limpar resíduos, use pano ou estopa embebido em thinner.",
+      "link": "produtos/removedor-de-ferrugem.html",
+      "cartela": "",
+      "cor": "#3E5060",
+      "pistas": "remover ferrugem, fosfatizar, estrutura metálica, imersão, preparar para pintura, decapar"
+    },
+    "r-colorsil": {
+      "produto": "Colorsil — corante universal",
+      "quando": "Colorir qualquer tinta: esmalte sintético e óleo (base solvente) ou acrílica, PVA e látex (base d'água). 15 cores.",
+      "dosagem": "1 frasco por galão de 3,6 litros. Para volumes maiores, mantenha a proporção.",
+      "aplicacao": "Misture bem antes e durante a aplicação da tinta.",
+      "atencao": "Concentração maior que a recomendada pode manchar a aplicação.",
+      "link": "produtos/colorsil.html",
+      "cartela": "cartelas.html",
+      "cor": "#E2731A",
+      "pistas": "corante, universal, esmalte sintético, óleo, base solvente, tingir tinta, balcão, loja de tintas"
+    },
+    "r-corestons": {
+      "produto": "Cores & Tons — corante base d'água",
+      "quando": "Colorir tinta acrílica, látex ou PVA com corante ecológico dedicado. 15 cores.",
+      "dosagem": "1 frasco por galão de 3,6 litros. Para volumes maiores, mantenha a proporção.",
+      "aplicacao": "Misture bem antes e durante a aplicação da tinta.",
+      "atencao": "Concentração maior que a recomendada pode manchar a aplicação.",
+      "link": "produtos/cores-e-tons.html",
+      "cartela": "cartelas.html",
+      "cor": "#1FA08A",
+      "pistas": "corante base d'água, acrílica, látex, PVA, ecológico, parede, tinta de parede"
+    },
+    "r-tirafer-piso": {
+      "produto": "Tirafer",
+      "quando": "Mancha de ferrugem em piso ou louça sanitária — marca de vaso de planta, box, ralo.",
+      "dosagem": "Dilua em cinco partes iguais de água, aplique e enxágue em seguida.",
+      "aplicacao": "Para mancha mais difícil, aplique concentrado direto sobre a superfície, deixe agir alguns minutos e enxágue.",
+      "atencao": "",
+      "link": "produtos/tirafer.html",
+      "cartela": "",
+      "cor": "#6B3E9E",
+      "pistas": "mancha, piso, azulejo, vaso sanitário, box, ralo, ferrugem no chão, limpeza"
+    },
+    "r-tirafer-tecido": {
+      "produto": "Tirafer",
+      "quando": "Mancha de ferrugem em tecido — roupa esquecida no varal, contato com metal enferrujado.",
+      "dosagem": "Algumas gotas sobre a mancha, com o tecido úmido.",
+      "aplicacao": "Enxágue com água em abundância e só então passe a ferro.",
+      "atencao": "",
+      "link": "produtos/tirafer.html",
+      "cartela": "",
+      "cor": "#6B3E9E",
+      "pistas": "mancha, roupa, tecido, varal, lençol, ferrugem em pano"
+    }
+  }
+}
