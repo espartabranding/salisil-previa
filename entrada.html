@@ -131,6 +131,8 @@ body.pagina-entrada{margin:0;min-height:100svh;background:var(--azul-fundo);
 @media(max-width:620px){
   .portas{grid-template-columns:1fr;gap:10px;width:min(360px,90vw)}
   .porta{padding:15px 16px}
+  .porta em{max-width:none;padding-right:28px}
+  .leg-sep{display:none}.leg-2{display:block;margin-top:.5em}
 }
 @media(prefers-reduced-motion:reduce){
   .fundo i{animation:none}.fundo i:nth-child(1){opacity:1}
@@ -145,7 +147,7 @@ body.pagina-entrada .porta,body.pagina-entrada .porta:hover,body.pagina-entrada 
 </head>
 <body class="pagina-entrada"><div class="capa"><h1 class="so-leitor">Salisil Química: corantes, anilinas, tingidores e convertedores de ferrugem</h1><div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div><div class="marca">
 <img src="assets/img/salisil-logo-branco.webp" alt="Salisil Química" width="320">
-</div><p class="legenda">Corantes · Anilinas · Tingidores · Convertedores</p><div class="portas">
+</div><p class="legenda">Corantes · Anilinas<span class="leg-sep"> · </span><span class="leg-2">Tingidores · Convertedores</span></p><div class="portas">
 <a class="porta porta-comp" href="index.html">
 <b>Sou comprador</b>
 <em>Balcão, bancada e obra</em>
