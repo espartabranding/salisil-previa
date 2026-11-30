@@ -32,7 +32,7 @@
     'FORMATO: {"id": "<id ou null>", "no": "<id de nó ou null>", "confianca": <0 a 1>}',
     "",
     "NÓS DE PERGUNTA DISPONÍVEIS",
-    "inicio, madeira, madeira-veiculo, metal, tinta, tinta-agua, mancha"
+    "inicio, madeira, madeira-veiculo, metal, tinta, mancha"
   ].join("\n");
 
   var base = document.body.dataset.base || "";
@@ -122,6 +122,7 @@
     var d = bolha("bot", '<strong class="guia-produto">' + esc(r.produto) + "</strong>" + linhas +
       '<div class="guia-acoes">' + acoes + "</div>");
     d.style.setProperty("--cor", r.cor || "#111110");
+    d.classList.add("guia-resp");
 
     var box = document.createElement("div");
     box.className = "guia-opcoes";
@@ -135,7 +136,158 @@
     fim();
   }
 
-  /* ------------------------------------------------------- camada de IA */
+  /* ------------------------------------------- frase digitada, sem API
+     Reconhece a frase no próprio navegador, por palavras e sinônimos.
+     Termo com * casa como prefixo ("enferruj*" pega enferrujado, -ada...);
+     sem *, casa a palavra inteira (com plural). Termos de 5+ letras aceitam
+     um erro de digitação. Só devolve um id da árvore; nunca escreve texto. */
+  var SINAIS = {
+    colorsil: ["colorsil"],
+    anilina: ["anilina*"],
+    tingidor: ["tingidor*"],
+    madesil: ["madesil"],
+    confer: ["confer"],
+    fosfer: ["fosfer", "fosfatiz*", "removedor*"],
+    tirafer: ["tirafer"],
+    madeira: ["madeir*", "pinus", "pinho", "eucalipt*", "mdf", "compensad*", "movel", "moveis",
+      "mesa", "cadeira", "banco", "deck", "assoalho", "taco", "imbuia", "mogno", "cerejeira",
+      "nogueira", "tabaco", "jacaranda", "freijo", "marcenar*", "marceneir*", "veio", "osb",
+      "pallet", "palete", "armario", "estante", "cama", "cabeceira", "rodape", "lambri", "forro",
+      "tabua", "viga", "escada"],
+    artesanato: ["artesan*", "fibra*", "palha", "vime", "juta", "papel", "rattan", "bambu",
+      "sisal", "cesto", "cesta", "macrame"],
+    fibraTing: ["vime", "juta", "papel", "rattan", "bambu", "sisal", "palha", "cesto", "cesta"],
+    verniz: ["verniz*", "selador*", "nitro", "laca"],
+    depois: ["depois", "antes", "por cima", "em cima", "separado", "acabamento"],
+    alcool: ["alcool"],
+    thinner: ["thinner", "tiner", "tinner"],
+    ferrugem: ["ferrug*", "enferruj*", "oxidad*", "oxido", "corroid*", "corros*", "zarcao"],
+    metal: ["portao", "portoes", "grade*", "ferro", "metal*", "maquina*", "estrutura*", "chapa*",
+      "serralh*", "cerca", "corrimao", "telha", "calha", "parafuso*", "carroceria",
+      "alambrado", "basculante", "esquadria*"],
+    converter: ["convert*", "fundo", "primer", "2 em 1", "dois em um", "pintar por cima",
+      "ja pintar", "direto"],
+    remover: ["remov*", "decap*", "imers*", "mergulh*", "banho", "limpar a ferrugem",
+      "tirar a ferrugem", "arrancar"],
+    mancha: ["mancha*", "marca*", "encardid*", "amarelad*"],
+    piso: ["piso*", "chao", "azulej*", "ceramic*", "porcelanat*", "vaso", "sanitari*", "privada",
+      "box", "ralo", "pia", "banheir*", "louca*", "pedra", "marmore", "granito", "calcada",
+      "lajota*", "rejunte", "cozinha", "tanque", "parede do banheiro"],
+    tecido: ["roupa*", "tecido*", "camis*", "lencol", "lencois", "pano", "toalha*", "varal",
+      "uniforme*", "calca", "blusa*", "algodao", "jeans", "cortina*"],
+    tinta: ["tinta*", "esmalte*", "latex", "acrilic*", "pva", "parede*", "galao", "galoes",
+      "lata de tinta", "pintura de parede"],
+    preco: ["preco*", "valor*", "custa", "quanto", "comprar", "compro", "vende*", "revend*",
+      "distribuid*", "representant*", "prazo*", "entrega*", "frete", "orcamento*", "cotacao",
+      "pedido minimo", "atacado"]
+  };
+
+  function normal(s) {
+    return " " + String(s).toLowerCase()
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim() + " ";
+  }
+
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return 2;
+    var p = [], i, j;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var ant = p[0]; p[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        var t = p[j];
+        p[j] = Math.min(p[j] + 1, p[j - 1] + 1, ant + (a[i - 1] === b[j - 1] ? 0 : 1));
+        ant = t;
+      }
+    }
+    return p[b.length];
+  }
+
+  function casa(termo, frase, palavras) {
+    var pre = termo.slice(-1) === "*", t = pre ? termo.slice(0, -1) : termo;
+    if (t.indexOf(" ") >= 0) return frase.indexOf(" " + t + " ") >= 0;
+    return palavras.some(function (w) {
+      if (pre) {
+        if (w.indexOf(t) === 0) return true;
+        if (t.length < 5) return false;
+        for (var k = t.length - 1; k <= t.length + 1; k++) if (lev(w.slice(0, k), t) <= 1) return true;
+        return false;
+      }
+      if (w === t || w === t + "s" || w === t + "es") return true;
+      return t.length >= 5 && lev(w, t) <= 1;
+    });
+  }
+
+  // devolve {id} (resposta), {no} (pergunta que falta) ou {preco:true}; null se não entendeu
+  function entender(texto) {
+    var frase = normal(texto), palavras = frase.trim().split(" "), tem = {};
+    Object.keys(SINAIS).forEach(function (k) {
+      tem[k] = SINAIS[k].some(function (t) { return casa(t, frase, palavras); });
+    });
+
+    if (tem.preco) return { preco: true };
+
+    // nome do produto digitado
+    var nomes = ["colorsil", "anilina", "tingidor", "madesil", "confer", "fosfer", "tirafer"]
+      .filter(function (k) { return tem[k]; });
+    if (nomes.length === 1) {
+      if (nomes[0] === "tirafer") return tem.tecido ? { id: "r-tirafer-tecido" } : tem.piso ? { id: "r-tirafer-piso" } : { no: "mancha" };
+      return { id: "r-" + nomes[0] };
+    }
+
+    // mancha de ferrugem
+    if (tem.tecido && (tem.mancha || tem.ferrugem)) return { id: "r-tirafer-tecido" };
+    if (tem.piso && !tem.metal && (tem.mancha || tem.ferrugem)) return { id: "r-tirafer-piso" };
+    if (tem.mancha && tem.ferrugem && !tem.metal) return { no: "mancha" };
+
+    // metal enferrujado
+    if (tem.ferrugem || (tem.metal && !tem.madeira && !tem.tinta)) {
+      if (tem.remover && !tem.converter) return { id: "r-fosfer" };
+      if (tem.converter && !tem.remover) return { id: "r-confer" };
+      return { no: "metal" };
+    }
+
+    // colorir tinta: o Colorsil serve para base solvente e base d'água
+    if (tem.tinta && !tem.madeira && !tem.verniz) return { id: "r-colorsil" };
+
+    // madeira, fibras e artesanato
+    if (tem.madeira || tem.artesanato || tem.verniz || tem.alcool || tem.thinner) {
+      if (tem.alcool) return { id: "r-anilina" };
+      if (tem.thinner || tem.fibraTing) return { id: "r-tingidor" };
+      if (tem.verniz && !tem.depois) return { id: "r-madesil" };
+      if (tem.verniz) return { no: "madeira-veiculo" };
+      if (tem.artesanato) return { id: "r-anilina" };
+      return { no: "madeira" };
+    }
+    return null;
+  }
+
+  function registrarNaoEntendido(texto) {
+    // Se o GA4 estiver instalado, conta as frases que o guia não reconheceu:
+    // é com elas que se decide se vale ligar a IA no futuro.
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "guia_nao_entendeu", { texto: texto.slice(0, 100) });
+    }
+  }
+
+  function responderTexto(texto) {
+    var r = entender(texto);
+    if (r && r.preco) {
+      bolha("bot", "<p>Preço, prazo e condições de compra quem passa é a fábrica, direto no WhatsApp.</p>" +
+        '<div class="guia-acoes"><a class="guia-cta" href="https://wa.me/555184500890">Falar no WhatsApp</a></div>');
+      return;
+    }
+    if (r && r.id && G.respostas[r.id]) return responder(r.id);
+    if (r && r.no && G.nos[r.no]) return perguntar(r.no);
+    if (API || DIRETO) return perguntarIA(texto);
+    registrarNaoEntendido(texto);
+    bolha("bot", "<p>Não reconheci. Tenta dizer o material e o que quer fazer, como “escurecer porta de pinus” ou “portão enferrujado”. Ou escolhe por aqui:</p>");
+    perguntar(G.raiz);
+  }
+
+  /* ------------------------------------------------------- camada de IA
+     Desligada. Só entra se window.SALISIL_GUIA_API apontar para o Worker,
+     e só para as frases que o reconhecimento acima não entendeu. */
   function catalogoResumido() {
     return Object.keys(G.respostas).map(function (k) {
       var r = G.respostas[k];
@@ -209,15 +361,11 @@
   }
 
   function montarEntrada() {
-    if (!API && !DIRETO) {
-      elPe.innerHTML = '<p class="guia-rodape-nota">Guia por etapas. Nenhuma cor ou dosagem é gerada — tudo vem do catálogo oficial.</p>';
-      return;
-    }
     elPe.innerHTML =
       '<div class="guia-entrada">' +
         '<label class="guia-sr" for="guiaTexto">Descreva o que você precisa</label>' +
         '<input id="guiaTexto" type="text" maxlength="400" autocomplete="off" ' +
-          'placeholder="Ex.: escurecer porta de pinus sem tapar o veio">' +
+          'placeholder="Ex.: escurecer porta de pinus">' +
         '<button type="button" id="guiaEnviar" aria-label="Enviar">→</button>' +
       "</div>" +
       '<p class="guia-rodape-nota">As respostas vêm do catálogo oficial. Nenhuma dosagem é gerada pelo assistente.</p>';
@@ -229,7 +377,7 @@
       inp.value = "";
       document.querySelectorAll(".guia-opcoes").forEach(function (n) { n.remove(); });
       bolha("eu", "<p>" + esc(v) + "</p>");
-      perguntarIA(v);
+      responderTexto(v);
     }
     bt.addEventListener("click", enviar);
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") enviar(); });
@@ -237,7 +385,7 @@
 
   /* ---------------------------------------------------------------- abrir */
   function abrirFluxo() {
-    bolha("bot", "<p>Me diz o que tu vai fazer que eu aponto o produto, a dosagem e a cartela.</p>");
+    bolha("bot", "<p>Escreve aqui embaixo o que tu vai fazer, ou escolhe uma opção, que eu aponto o produto, a dosagem e a cartela.</p>");
     perguntar(G.raiz);
   }
 

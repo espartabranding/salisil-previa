@@ -1,13 +1,13 @@
 {
-  "versao": "1.0",
-  "nota": "Fonte da verdade do Guia Salisil. Todo texto exibido ao visitante sai daqui, extraido do catalogo oficial. O classificador de IA escolhe um id — nunca escreve dosagem.",
+  "versao": "1.1",
+  "nota": "Fonte da verdade do Guia Salisil. Todo texto exibido ao visitante sai daqui, conferido com as fichas em produtos/. O reconhecimento da frase digitada (guia.js) só escolhe um id; nunca escreve dosagem.",
   "raiz": "inicio",
   "nos": {
     "inicio": {
       "pergunta": "O que tu precisa resolver?",
       "opcoes": [
         {
-          "rot": "Dar cor ou proteger madeira e fibras",
+          "rot": "Dar cor à madeira, vime ou artesanato",
           "vai": "madeira"
         },
         {
@@ -38,10 +38,6 @@
         {
           "rot": "Cor vibrante para artesanato",
           "vai": "r-anilina"
-        },
-        {
-          "rot": "Só proteger, sem mudar a cor",
-          "vai": "r-ecolac"
         }
       ]
     },
@@ -84,20 +80,7 @@
         },
         {
           "rot": "Acrílica, látex ou PVA (base d'água)",
-          "vai": "tinta-agua"
-        }
-      ]
-    },
-    "tinta-agua": {
-      "pergunta": "Preferência de corante?",
-      "opcoes": [
-        {
-          "rot": "Um só que sirva para tudo",
           "vai": "r-colorsil"
-        },
-        {
-          "rot": "Ecológico, dedicado a base d'água",
-          "vai": "r-corestons"
         }
       ]
     },
@@ -149,17 +132,6 @@
       "cor": "#1D5AA0",
       "pistas": "tingidor, juta, vime, papel, thinner, versátil, escolher diluente, industrial, artesanal"
     },
-    "r-ecolac": {
-      "produto": "Ecolac",
-      "quando": "Proteger madeira, MDF, cerâmica, vime, gesso ou couro com verniz base d'água, sem solvente e com baixo odor.",
-      "dosagem": "Pronto para uso. Aplique de 2 a 3 demãos, com 1 hora de intervalo entre elas.",
-      "aplicacao": "Pincel, rolo ou pistola. Agite bem antes de usar. A superfície precisa estar limpa, seca e sem oleosidade.",
-      "atencao": "No frasco o produto tem aspecto leitoso, mas seca transparente.",
-      "link": "produtos/ecolac.html",
-      "cartela": "",
-      "cor": "#2E7D32",
-      "pistas": "verniz, proteger, base d'água, ecológico, sem cheiro, baixo odor, MDF, decoupage, craquelê, incolor"
-    },
     "r-confer": {
       "produto": "Confer 2 em 1",
       "quando": "Grade, portão, janela de ferro ou máquina com ferrugem, quando se quer converter e já deixar o fundo pronto para o esmalte.",
@@ -193,21 +165,10 @@
       "cor": "#E2731A",
       "pistas": "corante, universal, esmalte sintético, óleo, base solvente, tingir tinta, balcão, loja de tintas"
     },
-    "r-corestons": {
-      "produto": "Cores & Tons — corante base d'água",
-      "quando": "Colorir tinta acrílica, látex ou PVA com corante ecológico dedicado. 15 cores.",
-      "dosagem": "1 frasco por galão de 3,6 litros. Para volumes maiores, mantenha a proporção.",
-      "aplicacao": "Misture bem antes e durante a aplicação da tinta.",
-      "atencao": "Concentração maior que a recomendada pode manchar a aplicação.",
-      "link": "produtos/cores-e-tons.html",
-      "cartela": "cartelas.html",
-      "cor": "#1FA08A",
-      "pistas": "corante base d'água, acrílica, látex, PVA, ecológico, parede, tinta de parede"
-    },
     "r-tirafer-piso": {
       "produto": "Tirafer",
       "quando": "Mancha de ferrugem em piso ou louça sanitária — marca de vaso de planta, box, ralo.",
-      "dosagem": "Dilua em cinco partes iguais de água, aplique e enxágue em seguida.",
+      "dosagem": "1 parte de Tirafer para 5 partes de água. Aplique e enxágue em seguida.",
       "aplicacao": "Para mancha mais difícil, aplique concentrado direto sobre a superfície, deixe agir alguns minutos e enxágue.",
       "atencao": "",
       "link": "produtos/tirafer.html",
